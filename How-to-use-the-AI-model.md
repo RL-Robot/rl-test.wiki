@@ -5,7 +5,9 @@ Import the `DeepQNetwork` class first
 from RL_brain import DeepQNetwork
 ```
 
-Then, initialize the class
+Then, initialize the class  
+`DeepQNetwork` requires the number of action it can take (size of output)  
+`DeepQNetwork` requires the number of features provided for finding the best action (size of input)  
 ```python
 modelRL= DeepQNetwork(number_of_actions, number_of_features,
                       learning_rate=0.01,
@@ -16,15 +18,14 @@ modelRL= DeepQNetwork(number_of_actions, number_of_features,
                       # output_graph=True   # 是否输出 tensorboard 文件
                       )
 ```
-`DeepQNetwork` requires the number of action it can take (size of output) and the number of features it will get in each step it takes action (size of input)
-number_of_actions  - the expected size of output
-number_of_features - the expected size of input
-memory_size        - the total experience it will store and the experience older than this will be forgotten
+number_of_actions  - the expected size of output  
+number_of_features - the expected size of input  
+memory_size        - the total experience it will store and the experience older than this will be forgotten  
 
 Now you can use the modelRL for responding to environment
 
 ### Take action
-Provide the observation from environment and action (1D array) will be returned
+Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
 ???
