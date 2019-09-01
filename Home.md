@@ -1,5 +1,5 @@
-Welcome to the rl-test wiki!
-
+# Welcome to the rl-test wiki!
+## Here we got some tasks
 - [ ] Manual how to use the AI class in main
   - [ ] How to initialize the class
   - [ ] How to input the observation of environment to AI and get the action AI decided to do based on the situation
