@@ -7,7 +7,7 @@ from RL_brain import DeepQNetwork
 
 Then, initialize the class
 ```python
-modelRL= DeepQNetwork(env.n_actions, env.n_features,
+modelRL= DeepQNetwork(number_of_actions, number_of_features,
                       learning_rate=0.01,
                       reward_decay=0.9,
                       e_greedy=0.9,
@@ -16,6 +16,10 @@ modelRL= DeepQNetwork(env.n_actions, env.n_features,
                       # output_graph=True   # 是否输出 tensorboard 文件
                       )
 ```
+`DeepQNetwork` requires the number of action it can take (size of output) and the number of features it will get in each step it takes action (size of input)
+number_of_actions  - the expected size of output
+number_of_features - the expected size of input
+memory_size        - the total experience it will store and the experience older than this will be forgotten
 
 Now you can use the modelRL for responding to environment
 
