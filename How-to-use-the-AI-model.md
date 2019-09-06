@@ -28,8 +28,13 @@ Now you can use the modelRL for responding to environment
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
-???
-
+```python
+        if self.memory_counter > self.memory_size:
+            sample_index = np.random.choice(self.memory_size, size=self.batch_size)
+        else:
+            sample_index = np.random.choice(self.memory_counter, size=self.batch_size)
+        batch_memory = self.memory[sample_index, :]
+```
 ### Save the model
 ???
 
