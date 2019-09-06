@@ -28,6 +28,7 @@ Now you can use the modelRL for responding to environment
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
+In RL_brain.py, the below code is to extract part of the experience that have been saved for before
 ```python
         if self.memory_counter > self.memory_size:
             sample_index = np.random.choice(self.memory_size, size=self.batch_size)
@@ -36,7 +37,16 @@ Provide the features (1D array) from environment and action (1D array) will be r
         batch_memory = self.memory[sample_index, :]
 ```
 ### Save the model
-???
+before saving the model u can modify the save location by changing the var "export_dir" in RL_brain.py.
+the model will save after the eval_net replaced the target_net
 
 ### Load the saved model
+restore_model() can use after the DeepQNetwork have been created, if u didn't change the location of the model u can use this function without any changes.If you want to change the location you can change the var "export_dir" in RL_brain.py.
+```python
+    #RL.restore_model()
+```
+
+
+
+
 
