@@ -28,6 +28,22 @@ Now you can use the modelRL for responding to environment
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
+before experience replay the experience must be generate first use this function store_transition(), and it store 200 step
+```python
+if (step > 200) and (step % 5 == 0):
+                RL.learn()
+```
+after that the experience will replay each 5 step
+here is the code in RL_brain.py which chose the experience for leaning 
+```python
+        if self.memory_counter > self.memory_size:
+            sample_index = np.random.choice(self.memory_size, size=self.batch_size)
+        else:
+            sample_index = (self.memory_counter, size=self.batch_size)
+        batch_memory = self.memory[sample_index, :]
+```
+
+
 
 ### Save the model
 before saving the model u can modify the save location by changing the var "export_dir" in RL_brain.py.
