@@ -111,7 +111,9 @@ def learn(self):
         self.epsilon = self.epsilon + self.epsilon_increment if self.epsilon < self.epsilon_max else self.epsilon_max
         self.learn_step_counter += 1
 ```
-'learn(self)' is use to let the AI learn when the process is running
+`learn(self)` is use to let the AI learn when the process is running
+`self` is a object which repesent AI it self.
+  You need to input it in this method to train.
 ### Save the model
 To save an model, you can use the save_model method bundle in the RL_brain.py.
 
