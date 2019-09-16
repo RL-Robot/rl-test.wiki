@@ -115,7 +115,9 @@ def learn(self):
 
 ```
 ### Save the model
-To save an model, you can use the save_model method bundle in the RL_brain.py. The method require user to input your model and the file name you want to save as, then the method will save the entire model as HDF5 file. This method will not return any value, but it will print out information of the model using the summary() function in TensorFlow.
+To save an model, you can use the save_model method bundle in the RL_brain.py.
+
+The method require user to input your model and the file name you want to save as, then the method will save the entire model as HDF5 file. This method will not return any value, but it will print out information of the model using the summary() function in TensorFlow.
 ```python
     # Example
     RL.save_model(model, 'my_model')
