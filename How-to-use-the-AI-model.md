@@ -30,7 +30,41 @@ use the function run_maze after initializing DeepQNetwork
 env.after(100, run_maze)
 ```
 ### description of run_maze
-#### 1. Save step into memory
+```python
+def run_maze():
+    step = 0
+    # restore_model
+    #RL.restore_model()
+    for episode in range(300):
+        # initial observation
+        observation = env.reset()
+        while True:
+            # fresh env
+            env.render()
+
+            # RL choose action based on observation
+            action = RL.choose_action(observation)
+
+            # RL take action and get next observation and reward
+            observation_, reward, done = env.step(action)
+
+            RL.store_transition(observation, action, reward, observation_)
+
+            if (step > 200) and (step % 5 == 0):
+                RL.learn()
+
+            # swap observation
+            observation = observation_
+
+            # break while loop when end of this episode
+            if done:
+                break
+            step += 1
+
+    # end of game
+    print('game over')
+    env.destroy()
+```
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
