@@ -29,6 +29,8 @@ use the function run_maze after initializing DeepQNetwork
 ```python
 env.after(100, run_maze)
 ```
+### description of run_maze
+#### 1. Save step into memory
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
