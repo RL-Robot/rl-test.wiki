@@ -119,23 +119,24 @@ To save an model, you can use the save_model method bundle in the RL_brain.py. T
 ```python
     # Example
     RL.save_model(model, 'my_model')
-    # Output Text:
-Model: "sequential_6"
-_________________________________________________________________
-Layer (type)                 Output Shape              Param #   
-=================================================================
-dense_12 (Dense)             (None, 512)               401920    
-_________________________________________________________________
-dropout_6 (Dropout)          (None, 512)               0         
-_________________________________________________________________
-dense_13 (Dense)             (None, 10)                5130      
-=================================================================
-Total params: 407,050
-Trainable params: 407,050
-Non-trainable params: 0
-_________________________________________________________________
 
-   # Output file: 'my_model.h5'
+    # Output Text:
+    Model: "sequential_6"
+    _________________________________________________________________
+    Layer (type)                 Output Shape              Param #   
+    =================================================================
+    dense_12 (Dense)             (None, 512)               401920    
+    _________________________________________________________________
+    dropout_6 (Dropout)          (None, 512)               0         
+    _________________________________________________________________
+    dense_13 (Dense)             (None, 10)                5130      
+    =================================================================
+    Total params: 407,050
+    Trainable params: 407,050
+    Non-trainable params: 0
+    _________________________________________________________________
+
+    # Output file: 'my_model.h5'(should be saved in the directory which are defined at RL_brain.py)
 ```
 Before saving the model u can modify the save location by changing the var "export_dir" in RL_brain.py.
 the model will save after the eval_net replaced the target_net
