@@ -77,6 +77,12 @@ Provide the features (1D array) from environment and action (1D array) will be r
 
 
 ### Save the model
+To save an model, you can use the save_model method bundle in the RL_brain.py. The method require user to input your model and the file name you want to save as, then the method will save the entire model as HDF5 file. This method have no return value. 
+```python
+    # Example
+    RL.save_model(model, 'my_model')
+    # Output : 'my_model.h5'
+```
 before saving the model u can modify the save location by changing the var "export_dir" in RL_brain.py.
 the model will save after the eval_net replaced the target_net
 
