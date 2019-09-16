@@ -25,3 +25,7 @@ from RL_brain import DeepQNetwork
                       output_graph=True
                       )
 ```
+# Take action
+# Learn
+# Save the model
+# Load the saved model
