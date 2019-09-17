@@ -26,9 +26,7 @@ Now you can use the modelRL for responding to environment
 
 ### Learn (Experience replay)
 ```python
-
 ```
-
 ***
 ### Save the model
 To save an model, you can use the save_model method bundle in the RL_brain.py.
