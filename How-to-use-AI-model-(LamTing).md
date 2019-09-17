@@ -24,53 +24,6 @@ memory_size        - the total experience it will store and the experience older
 
 Now you can use the modelRL for responding to environment
 
-### Take action
-use the function run_maze after initializing DeepQNetwork
-```python
-env.after(100, run_maze)
-```
-#### description of run_maze
-```python
-### RL is the class name of DeepQNetwork
-### env is the class name of Maze
-def run_maze():
-    #step count
-    step = 0
-    # restore_model
-    # RL.restore_model()
-    for episode in range(300):
-        # initial observation from maze
-        observation = env.reset()
-        while True:
-            # refresh env
-            env.render()
-
-            # RL choose action based on observation
-            action = RL.choose_action(observation)
-
-            # RL take action and get next observation and reward
-            observation_, reward, done = env.step(action)
-
-            #save step into memory as experience for future learning
-            RL.store_transition(observation, action, reward, observation_)
-           
-            if (step > 200) and (step % 5 == 0):
-                RL.learn()
-
-            # swap observation
-            observation = observation_
-
-            # break while loop when end of this episode
-            if done:
-                break
-            step += 1
-
-    # end of game
-    print('game over')
-    env.destroy()
-```
-Provide the features (1D array) from environment and action (1D array) will be returned
-
 ### Learn (Experience replay)
 ```python
 def learn(self):
