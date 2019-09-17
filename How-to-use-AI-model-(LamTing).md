@@ -76,8 +76,16 @@ You need to input it in this method to train.
 It will print `target_params_replaced `
 If replace target parameters
 ***
-
-***
+```python
+        if self.memory_counter > self.memory_size:
+            sample_index = np.random.choice(self.memory_size, size=self.batch_size)
+        else:
+            sample_index = np.random.choice(self.memory_counter, size=self.batch_size)
+        batch_memory = self.memory[sample_index, :]
+```
+`self.memory_counter` is a counter of memory.It is included in the self.
+`self.memory_size` is the size of memory.It is included in the self.
+The output of this part is the network will batch memory from all memory
 ```python
         # increasing epsilon
         self.epsilon = self.epsilon + self.epsilon_increment if self.epsilon < self.epsilon_max else self.epsilon_max
