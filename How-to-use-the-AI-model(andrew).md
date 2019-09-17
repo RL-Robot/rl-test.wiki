@@ -72,7 +72,7 @@ def run_maze():
 Provide the features (1D array) from environment and action (1D array) will be returned
 
 ### Learn (Experience replay)
-in class DeepQNetwork there have a function learn(self)
+In class DeepQNetwork there have a function learn(self), this function can be use for training using the step stored in the memory, before using this function make sure the stored step are over 200.
 ```python
 def learn(self):
         # check to replace target parameters
