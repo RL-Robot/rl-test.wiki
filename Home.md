@@ -4,7 +4,7 @@ Welcome to the rl-test wiki!
 #### Manual how to use the AI class in main:
 - [x] How to initialize the class
 - [ ] How to input the observation of environment to AI and get the action AI decided to do based on the situation
-- [ ] How to make the AI learn from the experience it gained
+- [x] How to make the AI learn from the experience it gained
 - [x] How to save the AI model for further training or deploy
 - [x] How to load the AI model
 ### Stage 2
