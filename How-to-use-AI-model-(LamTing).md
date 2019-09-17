@@ -43,10 +43,7 @@ modelRL= DeepQNetwork(number_of_actions, number_of_features,
 The Experience replay will not replay step by step. we want to replay the experience randomly
 ***
 ```python
-                self.s: batch_memory[:, :self.n_features],
-                self.a: batch_memory[:, self.n_features],
-                self.r: batch_memory[:, self.n_features + 1],
-                self.s_: batch_memory[:, -self.n_features:],
+
 ```
 ***
 ### Save the model
