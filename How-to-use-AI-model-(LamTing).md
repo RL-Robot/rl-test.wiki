@@ -42,10 +42,6 @@ modelRL= DeepQNetwork(number_of_actions, number_of_features,
 `self.memory_counter` is a counter of memory ; `self.memory_size` is the size of memory
 The Experience replay will not replay step by step. we want to replay the experience randomly
 ***
-```python
-
-```
-***
 ### Save the model
 
 ```python
@@ -74,7 +70,10 @@ and run `saver.save(tf.session(),path)` to save
 `model.ckpt.meta ` 
 you should get those file if u are success save
 ### Load the saved model
-
+if u already use the code to save model.
+This means u already build the `saver`
 ```python
-
+ saver.restore(sess, "/tmp/model.ckpt")
 ```
+
+
