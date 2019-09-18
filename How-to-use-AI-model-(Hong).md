@@ -28,4 +28,5 @@ from RL_brain import DeepQNetwork
 # Take action
 # Learn
 # Save the model
+ The model will be auto save when target_net have been updated in ./save_model
 # Load the saved model
