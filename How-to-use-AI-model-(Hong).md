@@ -27,7 +27,7 @@ from RL_brain import DeepQNetwork
 ```
 # Take action
 # Learn
-# Save the model
+# Save or Load the model
 ## Save variables
 using `tf.train.Saver().save`
 
@@ -49,4 +49,3 @@ using `tf.train.Saver().restore`
   saver.restore(sess, "/tmp/model.ckpt")
 ```
 
-# Load the saved model
