@@ -28,5 +28,25 @@ from RL_brain import DeepQNetwork
 # Take action
 # Learn
 # Save the model
- The model will be auto save when target_net have been updated in ./save_model
+## Save variables
+using `tf.train.Saver().save`
+
+```python
+# Add ops to save and restore all the variables.
+saver = tf.train.Saver()
+```
+
+```python
+# Save the variables to disk.
+save_path = saver.save(sess, "/tmp/model.ckpt")
+print("Model saved in path: %s" % save_path)
+```
+
+## Restore variables
+using `tf.train.Saver().restore`
+```python
+# Restore variables from disk.
+  saver.restore(sess, "/tmp/model.ckpt")
+```
+
 # Load the saved model
