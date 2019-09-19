@@ -28,6 +28,7 @@ from RL_brain import DeepQNetwork
 # Take action
 # Learn
 # Save or Load the model
+Assume that there is a session called "sess" running.<br>
 ## Save variables
 using `tf.train.Saver().save`
 
