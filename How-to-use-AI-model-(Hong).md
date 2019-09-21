@@ -65,7 +65,7 @@ def learn(self):
         self.learn_step_counter += 1
 ```
 # Save or Load the model
-Assume that there is a session called "sess" running.<br>
+Assume that there is a running session called "sess".<br>
 ## Save variables
 using `tf.train.Saver().save`
 
