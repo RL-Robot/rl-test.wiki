@@ -31,7 +31,7 @@ use the function run_maze after initializing DeepQNetwork
 env.after(100, run_maze)
 ```
 # Learn
-using `learn(self)`
+using `learn(self)` to handling memory control and saving variables
 ```python
 def learn(self):
         # check to replace target parameters
