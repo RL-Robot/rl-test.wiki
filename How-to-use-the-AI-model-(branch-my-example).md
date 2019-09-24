@@ -28,7 +28,7 @@ Now you can use the modelRL for responding to environment
 `DeepQNetwork.choose_action(observation)`
 
 #### Parameters
-`choose_action()` requires the feature observed from environment (observation)  
+The method requires the feature observed from environment (observation)  
 ```python
 action = modelRL.choose_action(observation)
 ```
