@@ -8,5 +8,5 @@ Welcome to the rl-test wiki!
 - [x] How to save the AI model for further training or deploy
 - [x] How to load the AI model
 ### Stage 2
-- [ ] Verify the AI works with CartPole-v0 (assigned to David)
+- [x] Verify the AI works with CartPole-v0 (assigned to David)
 - [ ] Next Step, Proximal Policy Optimization (PPO)
