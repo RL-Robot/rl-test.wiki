@@ -25,9 +25,7 @@ memory_size        - the total experience it will store and the experience older
 Now you can use the modelRL for responding to environment
 
 ### Take action
-```python
-DeepQNetwork.choose_action(observation)
-```
+`DeepQNetwork.choose_action(observation)`
 
 #### Parameters
 `choose_action()` requires the feature observed from environment (observation)  
@@ -43,66 +41,16 @@ The features should be a 1D array from environment and action (1D array) will be
 
 
 ### Learn (Experience replay)
+`DeepQNetwork.learn()` is use to let the AI learn when the process is running.
+
+#### Parameters
+No parameter required  
 ```python
-def learn(self):
-        # check to replace target parameters
-        if self.learn_step_counter % self.replace_target_iter == 0:
-            self.sess.run(self.replace_target_op)
-            print('\ntarget_params_replaced\n')
-
-        # sample batch memory from all memory
-        if self.memory_counter > self.memory_size:
-            sample_index = np.random.choice(self.memory_size, size=self.batch_size)
-        else:
-            sample_index = np.random.choice(self.memory_counter, size=self.batch_size)
-        batch_memory = self.memory[sample_index, :]
-
-        q_next, q_eval = self.sess.run(
-            [self.q_next, self.q_eval],
-            feed_dict={
-                self.s_: batch_memory[:, -self.n_features:],  # fixed params
-                self.s: batch_memory[:, :self.n_features],  # newest params
-            })
-
-        # change q_target w.r.t q_eval's action
-        q_target = q_eval.copy()
-
-        batch_index = np.arange(self.batch_size, dtype=np.int32)
-        eval_act_index = batch_memory[:, self.n_features].astype(int)
-        reward = batch_memory[:, self.n_features + 1]
-
-        q_target[batch_index, eval_act_index] = reward + self.gamma * np.max(q_next, axis=1)
-        # train eval network
-        _, self.cost = self.sess.run([self._train_op, self.loss],
-                                     feed_dict={self.s: batch_memory[:, :self.n_features],
-                                                self.q_target: q_target})
-        self.cost_his.append(self.cost)
-
-        # increasing epsilon
-        self.epsilon = self.epsilon + self.epsilon_increment if self.epsilon < self.epsilon_max else self.epsilon_max
-        self.learn_step_counter += 1
+modelRL.learn()
 ```
-`learn(self)` is use to let the AI learn when the process is running.
-***
-`self` is a object which repesent AI it self.
-You need to input it in this method to train.
-```python
-        if self.learn_step_counter % self.replace_target_iter == 0:
-            self.sess.run(self.replace_target_op)
-            print('\ntarget_params_replaced\n')
-```
-It will print `target_params_replaced `
-If replace target parameters
-***
 
-***
-```python
-        # increasing epsilon
-        self.epsilon = self.epsilon + self.epsilon_increment if self.epsilon < self.epsilon_max else self.epsilon_max
-        self.learn_step_counter += 1
-```
-It will increase the learn_step_counter +1 after all process in this method.
-***
+#### Return value
+None
 
 ### Save the model
 To save an model, you can use the save_model method bundle in the RL_brain.py.
