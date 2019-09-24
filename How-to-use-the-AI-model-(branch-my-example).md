@@ -9,7 +9,7 @@ Then, initialize the class
 `DeepQNetwork` requires the number of action it can take (size of output)  
 `DeepQNetwork` requires the number of features provided for finding the best action (size of input)  
 ```python
-modelRL= DeepQNetwork(number_of_actions, number_of_features,
+modelRL = DeepQNetwork(number_of_actions, number_of_features,
                       learning_rate=0.01,
                       reward_decay=0.9,
                       e_greedy=0.9,
@@ -53,34 +53,15 @@ modelRL.learn()
 None
 
 ## Save the model
-To save an AI model, you can use the save_model method bundle in the RL_brain.py.
-`DeepQNetwork.save_model(file_path)` 
-
-### Parameters
-The method requires the file name to save as, then the method will save the entire model as HDF5 file.
-```python
-# Example
-modelRL.save_model(file_path='my_model')
-```
-file_path  - the path where the model will be saved
-
-### Return value
-None
-
-This method will not return any value, 'my_model.h5' should now be saved in the `file_path`
-
+Check point file will be created during training automatically
 
 ## Load the saved model
-`DeepQNetwork.restore_model(file_path)` 
+`DeepQNetwork.restore_model()` 
 
 ### Parameters
-The method requires the file name the model saved as
+No parameter required
 ```python
-modelRL.restore_model(file_path)
+# modelRL = DeepQNetwork(...
+
+modelRL.restore_model() # now ready to do prediction
 ```
-file_path  - the path where the model was saved
-
-The modelRL object now loaded with the saved model and ready to do prediction
-
-### Return value
-None
