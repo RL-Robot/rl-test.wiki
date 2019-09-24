@@ -25,7 +25,7 @@ memory_size        - the total experience it will store and the experience older
 Now you can use the modelRL for responding to environment
 
 ### Take action
-`DeepQNetwork.choose_action(observation)`
+`DeepQNetwork.choose_action(feature_observation_from_environment)`
 
 #### Parameters
 The method requires the feature observed from environment (observation)  
@@ -53,36 +53,50 @@ modelRL.learn()
 None
 
 ### Save the model
-To save an model, you can use the save_model method bundle in the RL_brain.py.
+To save an AI model, you can use the save_model method bundle in the RL_brain.py.
+`DeepQNetwork.save_model(file_path)` 
 
-The method require user to input your model and the file name you want to save as, then the method will save the entire model as HDF5 file. This method will not return any value, but it will print out information of the model using the summary() function in TensorFlow.
+#### Parameters
+The method requires the file name to save as, then the method will save the entire model as HDF5 file.
 ```python
-    # Example
-    RL.save_model(model, 'my_model')
+# Example
+modelRL.save_model('my_model')
 
-    # Output Text:
-    Model: "sequential_6"
-    _________________________________________________________________
-    Layer (type)                 Output Shape              Param #   
-    =================================================================
-    dense_12 (Dense)             (None, 512)               401920    
-    _________________________________________________________________
-    dropout_6 (Dropout)          (None, 512)               0         
-    _________________________________________________________________
-    dense_13 (Dense)             (None, 10)                5130      
-    =================================================================
-    Total params: 407,050
-    Trainable params: 407,050
-    Non-trainable params: 0
-    _________________________________________________________________
+# Output Text:
+Model: "sequential_6"
+_________________________________________________________________
+Layer (type)                 Output Shape              Param #   
+=================================================================
+dense_12 (Dense)             (None, 512)               401920    
+_________________________________________________________________
+dropout_6 (Dropout)          (None, 512)               0         
+_________________________________________________________________
+dense_13 (Dense)             (None, 10)                5130      
+=================================================================
+Total params: 407,050
+Trainable params: 407,050
+Non-trainable params: 0
+_________________________________________________________________
 
-    # Output file: 'my_model.h5'(should be saved in the directory which are defined at RL_brain.py)
+# Output file: 'my_model.h5'(should be saved in the directory which are defined at RL_brain.py)
 ```
-Before saving the model u can modify the save location by changing the var "export_dir" in RL_brain.py.
-the model will save after the eval_net replaced the target_net
+
+#### Return value
+None
+
+This method will not return any value, but it will print out information of the model using the summary() function in TensorFlow.
+
 
 ### Load the saved model
-restore_model() can use after the DeepQNetwork have been created, if u didn't change the location of the model u can use this function without any changes.If you want to change the location you can change the var "export_dir" in RL_brain.py.
+`DeepQNetwork.restore_model(file_path)` 
+
+#### Parameters
+The method requires the file name the model saved as
 ```python
-    #RL.restore_model()
+modelRL.restore_model(file_path)
 ```
+
+The modelRL object now loaded with the saved model and ready to do prediction
+
+#### Return value
+None
