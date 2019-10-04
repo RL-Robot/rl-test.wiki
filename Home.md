@@ -10,3 +10,12 @@ Welcome to the rl-test wiki!
 ### Stage 2
 - [x] Verify the AI works with CartPole-v0 (assigned to David)
 - [ ] Next Step, Proximal Policy Optimization (PPO)
+
+### Stage Robot
+- [ ] The connection of Robot(bluetooth) 
+- [ ] IDE set up
+- [ ] Athletic track set up
+- [ ] Test the model
+- [ ] The model feeback
+
+
